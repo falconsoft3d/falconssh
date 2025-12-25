@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalles del Servidor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1773cf",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                        "surface-dark": "#1c2126",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* iOS-like smooth scrolling and tap highlight removal */
+        body {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Custom scrollbar hiding for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<div class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-200 dark:border-[#2b333b]">
+<div class="flex items-center justify-between px-4 h-14">
+<button class="flex items-center justify-center p-2 -ml-2 text-primary hover:bg-primary/10 rounded-full transition-colors">
+<span class="text-base font-medium">Cancelar</span>
+</button>
+<h1 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Detalles del Servidor</h1>
+<button class="flex items-center justify-center p-2 -mr-2 text-primary hover:bg-primary/10 rounded-full transition-colors">
+<span class="text-base font-bold">Guardar</span>
+</button>
+</div>
+</div>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-4 py-6 flex flex-col gap-6">
+<!-- Connection Section -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-primary text-[20px]">router</span>
+<h3 class="text-gray-900 dark:text-white text-base font-bold leading-tight">Conexión</h3>
+</div>
+<div class="bg-white dark:bg-[#1c2126] rounded-xl overflow-hidden shadow-sm dark:shadow-none border border-gray-100 dark:border-[#2b333b]">
+<!-- Host Field -->
+<div class="flex flex-col px-4 py-3 border-b border-gray-100 dark:border-[#2b333b]">
+<label class="text-gray-500 dark:text-[#9dabb8] text-xs font-medium uppercase tracking-wider mb-1">Dirección IP / Host</label>
+<div class="flex items-center gap-3">
+<input class="w-full bg-transparent border-none p-0 text-gray-900 dark:text-white text-base placeholder-gray-400 dark:placeholder-gray-600 focus:ring-0 leading-normal" placeholder="ej. 192.168.1.1 o midominio.com" type="text" value=""/>
+</div>
+</div>
+<!-- Port Field -->
+<div class="flex flex-col px-4 py-3">
+<label class="text-gray-500 dark:text-[#9dabb8] text-xs font-medium uppercase tracking-wider mb-1">Puerto</label>
+<div class="flex items-center gap-3">
+<input class="w-full bg-transparent border-none p-0 text-gray-900 dark:text-white text-base placeholder-gray-400 dark:placeholder-gray-600 focus:ring-0 leading-normal" placeholder="22" type="number" value="22"/>
+</div>
+</div>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 px-2">El puerto por defecto para SSH suele ser el 22.</p>
+</section>
+<!-- Authentication Section -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-primary text-[20px]">encrypted</span>
+<h3 class="text-gray-900 dark:text-white text-base font-bold leading-tight">Autenticación</h3>
+</div>
+<div class="bg-white dark:bg-[#1c2126] rounded-xl overflow-hidden shadow-sm dark:shadow-none border border-gray-100 dark:border-[#2b333b]">
+<!-- Username Field -->
+<div class="flex flex-col px-4 py-3 border-b border-gray-100 dark:border-[#2b333b]">
+<label class="text-gray-500 dark:text-[#9dabb8] text-xs font-medium uppercase tracking-wider mb-1">Usuario</label>
+<div class="flex items-center gap-3">
+<input autocomplete="username" class="w-full bg-transparent border-none p-0 text-gray-900 dark:text-white text-base placeholder-gray-400 dark:placeholder-gray-600 focus:ring-0 leading-normal" placeholder="root" type="text" value=""/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col px-4 py-3">
+<label class="text-gray-500 dark:text-[#9dabb8] text-xs font-medium uppercase tracking-wider mb-1">Contraseña</label>
+<div class="flex items-center gap-3">
+<input autocomplete="current-password" class="w-full bg-transparent border-none p-0 text-gray-900 dark:text-white text-base placeholder-gray-400 dark:placeholder-gray-600 focus:ring-0 leading-normal" placeholder="••••••••" type="password" value=""/>
+<button class="text-gray-400 hover:text-primary transition-colors focus:outline-none">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Key File Option (Radio/Toggle alternative look) -->
+<div class="mt-2 px-1">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer sr-only" type="checkbox"/>
+<div class="h-6 w-11 rounded-full bg-gray-200 dark:bg-gray-700 peer-checked:bg-primary transition-colors"></div>
+<div class="absolute left-1 top-1 h-4 w-4 rounded-full bg-white transition-transform peer-checked:translate-x-5 shadow-sm"></div>
+</div>
+<span class="text-sm font-medium text-gray-700 dark:text-gray-300">Usar archivo de clave privada</span>
+</label>
+</div>
+</section>
+<!-- Actions -->
+<section class="mt-4 flex flex-col gap-4">
+<button class="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3.5 text-white font-bold text-base shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">save</span>
+                Guardar Conexión
+            </button>
+<button class="flex w-full items-center justify-center gap-2 rounded-xl bg-gray-100 dark:bg-[#2b333b] px-4 py-3.5 text-gray-900 dark:text-white font-medium text-base hover:bg-gray-200 dark:hover:bg-[#36404a] transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px] text-gray-500 dark:text-gray-400">network_check</span>
+                Probar Conexión
+            </button>
+</section>
+<!-- Spacer for bottom safe area -->
+<div class="h-8"></div>
+</main>
+</body></html>
